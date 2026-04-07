@@ -1,0 +1,458 @@
+:root {
+  --bg: #edf4ee;
+  --panel: rgba(247, 252, 248, 0.92);
+  --surface: #f8fdf9;
+  --surface-strong: #123629;
+  --text: #14211a;
+  --muted: #526358;
+  --line: rgba(20, 33, 26, 0.12);
+  --accent: #2d8a57;
+  --accent-dark: #1d5b3a;
+  --accent-soft: #d3efde;
+  --success: #1f7a4f;
+  --danger: #9d2b2b;
+  --shadow: 0 18px 50px rgba(24, 55, 39, 0.12);
+  --radius-xl: 32px;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(45, 138, 87, 0.18), transparent 30%),
+    linear-gradient(180deg, #e4f0e7 0%, #f4faf5 42%, #ddebe1 100%);
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.hero {
+  padding: 24px clamp(20px, 4vw, 56px) 48px;
+}
+
+.topbar,
+.hero__content,
+.section,
+.footer {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 44px;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand__eyebrow,
+.section__eyebrow,
+.hero__tag {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.75rem;
+  color: var(--accent-dark);
+}
+
+.brand strong {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 2rem;
+  letter-spacing: 0.05em;
+}
+
+.topbar__cta,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 22px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.topbar__cta,
+.button--primary {
+  background: var(--surface-strong);
+  color: #fff;
+}
+
+.button--ghost {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.topbar__cta:hover,
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.hero__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.75fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.hero__copy,
+.hero__card,
+.section--panel,
+.schedule-summary article,
+.schedule-item,
+.info-card {
+  backdrop-filter: blur(12px);
+}
+
+.hero__copy {
+  padding: clamp(28px, 5vw, 56px);
+  border-radius: var(--radius-xl);
+  background:
+    linear-gradient(135deg, rgba(248, 253, 249, 0.97), rgba(234, 246, 238, 0.9)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%232d8a57' stroke-opacity='.08'%3E%3Cpath d='M0 110h220M110 0v220'/%3E%3Ccircle cx='110' cy='110' r='68'/%3E%3Ccircle cx='110' cy='110' r='38'/%3E%3C/g%3E%3C/svg%3E");
+  box-shadow: var(--shadow);
+}
+
+.hero__copy h1,
+.section__heading h2 {
+  margin: 12px 0 16px;
+  font-size: clamp(2.6rem, 7vw, 5.3rem);
+  line-height: 0.95;
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.hero__text,
+.info-card li,
+.empty-state p,
+.footer p,
+.status-card span {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 28px 0 34px;
+}
+
+.hero__metrics {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.hero__metrics li {
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.64);
+  border: 1px solid rgba(30, 29, 26, 0.06);
+}
+
+.hero__metrics strong,
+.schedule-summary strong {
+  display: block;
+  font-size: 1.3rem;
+  margin-bottom: 6px;
+}
+
+.hero__card {
+  display: grid;
+  gap: 20px;
+}
+
+.status-card,
+.service-highlight,
+.section--panel,
+.schedule-summary article,
+.schedule-item,
+.info-card {
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: var(--shadow);
+}
+
+.status-card {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-height: 200px;
+  background:
+    linear-gradient(180deg, rgba(18, 54, 41, 0.96), rgba(26, 92, 59, 0.92)),
+    var(--surface-strong);
+  color: #fff;
+}
+
+.status-card__label,
+.service-highlight__title {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.77rem;
+}
+
+.status-card strong {
+  font-size: 2.2rem;
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 0.06em;
+}
+
+.service-highlight__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.service-highlight__list span,
+.schedule-item__badge {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.section {
+  padding: 0 clamp(20px, 4vw, 56px) 40px;
+}
+
+.section--panel {
+  padding: 32px;
+}
+
+.section__heading h2 {
+  font-size: clamp(2.1rem, 5vw, 3.6rem);
+}
+
+.section__heading--inline {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.booking-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.7fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.booking-form,
+.form-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.form-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.booking-form label {
+  display: grid;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.72);
+  padding: 14px 16px;
+  border-radius: 14px;
+  color: var(--text);
+}
+
+.booking-form input:focus,
+.booking-form select:focus,
+.booking-form textarea:focus {
+  outline: 2px solid rgba(45, 138, 87, 0.22);
+  border-color: rgba(45, 138, 87, 0.6);
+}
+
+.form-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+#form-message {
+  margin: 0;
+  color: var(--success);
+  font-weight: 700;
+}
+
+.info-card h3,
+.empty-state h3 {
+  margin-top: 0;
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 0.05em;
+  font-size: 2rem;
+}
+
+.info-card ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.schedule-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 28px 0 20px;
+}
+
+.schedule-summary article {
+  min-height: 120px;
+  display: grid;
+  align-content: center;
+  gap: 6px;
+}
+
+.schedule-list {
+  display: grid;
+  gap: 16px;
+}
+
+.schedule-item {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.schedule-item__main {
+  display: grid;
+  gap: 10px;
+}
+
+.schedule-item__top,
+.schedule-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.schedule-item h3,
+.schedule-item p {
+  margin: 0;
+}
+
+.schedule-item__time {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 2.1rem;
+  letter-spacing: 0.06em;
+}
+
+.schedule-item__meta span {
+  color: var(--muted);
+}
+
+.schedule-item__actions {
+  display: flex;
+  align-items: start;
+}
+
+.schedule-item__delete {
+  border: 0;
+  background: rgba(157, 43, 43, 0.1);
+  color: var(--danger);
+  border-radius: 999px;
+  padding: 12px 16px;
+  cursor: pointer;
+}
+
+.empty-state {
+  padding: 36px 24px;
+  text-align: center;
+  border: 1px dashed rgba(30, 29, 26, 0.18);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.44);
+}
+
+.footer {
+  padding: 12px 20px 36px;
+  text-align: center;
+}
+
+@media (max-width: 920px) {
+  .hero__content,
+  .booking-layout,
+  .section__heading--inline,
+  .schedule-item {
+    grid-template-columns: 1fr;
+  }
+
+  .section__heading--inline {
+    align-items: start;
+  }
+
+  .schedule-item__actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero__metrics,
+  .form-grid,
+  .schedule-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding-top: 18px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .hero__copy,
+  .section--panel,
+  .status-card,
+  .service-highlight,
+  .schedule-summary article,
+  .schedule-item,
+  .info-card {
+    padding: 20px;
+  }
+}

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chioli Mecanica | Agendamento de Veiculos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="topbar">
+      <div class="brand">
+        <span class="brand__eyebrow">Agenda Digital</span>
+        <strong>Chioli Mecanica</strong>
+      </div>
+      <a class="topbar__cta" href="#agendamento">Agendar agora</a>
+    </nav>
+
+    <div class="hero__content">
+      <section class="hero__copy">
+        <p class="hero__tag">Chioli Mecanica com agenda digital</p>
+        <h1>Organize revisoes, manutencoes e atendimentos em um so lugar.</h1>
+        <p class="hero__text">
+          Um site simples para sua oficina receber agendamentos de carros com horario marcado,
+          dados do veiculo e servico solicitado.
+        </p>
+
+        <div class="hero__actions">
+          <a class="button button--primary" href="#agendamento">Criar agendamento</a>
+          <a class="button button--ghost" href="#agenda">Ver agenda</a>
+        </div>
+
+        <ul class="hero__metrics">
+          <li>
+            <strong>08:00-18:00</strong>
+            <span>Janela padrao de atendimento</span>
+          </li>
+          <li>
+            <strong>+6 servicos</strong>
+            <span>Tipos de manutencao disponiveis</span>
+          </li>
+          <li>
+            <strong>Local</strong>
+            <span>Agendamentos ficam salvos no navegador</span>
+          </li>
+        </ul>
+      </section>
+
+      <aside class="hero__card">
+        <div class="status-card">
+          <p class="status-card__label">Proximo encaixe</p>
+          <strong id="hero-next-slot">Hoje, 09:00</strong>
+          <span>Atendimento rapido para troca de oleo e revisao.</span>
+        </div>
+
+        <div class="service-highlight">
+          <p class="service-highlight__title">Servicos mais pedidos</p>
+          <div class="service-highlight__list">
+            <span>Revisao preventiva</span>
+            <span>Troca de oleo</span>
+            <span>Freios</span>
+            <span>Alinhamento</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <section class="section section--panel" id="agendamento">
+      <div class="section__heading">
+        <p class="section__eyebrow">Novo atendimento</p>
+        <h2>Cadastre o carro e reserve um horario para a oficina.</h2>
+      </div>
+
+      <div class="booking-layout">
+        <form class="booking-form" id="booking-form">
+          <div class="form-grid">
+            <label>
+              Nome do cliente
+              <input type="text" name="customerName" placeholder="Ex.: Carlos Silva" required>
+            </label>
+
+            <label>
+              Telefone
+              <input type="tel" name="phone" placeholder="(11) 99999-9999" required>
+            </label>
+
+            <label>
+              Modelo do carro
+              <input type="text" name="carModel" placeholder="Ex.: Onix 1.0 Turbo" required>
+            </label>
+
+            <label>
+              Placa
+              <input type="text" name="plate" placeholder="ABC1D23" maxlength="8" required>
+            </label>
+
+            <label>
+              Servico
+              <select name="service" required>
+                <option value="">Selecione</option>
+                <option>Revisao preventiva</option>
+                <option>Troca de oleo</option>
+                <option>Freios e suspensao</option>
+                <option>Alinhamento e balanceamento</option>
+                <option>Diagnostico eletrico</option>
+                <option>Ar-condicionado</option>
+              </select>
+            </label>
+
+            <label>
+              Data
+              <input type="date" name="date" required>
+            </label>
+
+            <label>
+              Horario
+              <select name="time" required>
+                <option value="">Selecione</option>
+                <option>08:00</option>
+                <option>09:00</option>
+                <option>10:00</option>
+                <option>11:00</option>
+                <option>13:00</option>
+                <option>14:00</option>
+                <option>15:00</option>
+                <option>16:00</option>
+                <option>17:00</option>
+              </select>
+            </label>
+
+            <label>
+              Prioridade
+              <select name="priority" required>
+                <option>Normal</option>
+                <option>Urgente</option>
+                <option>Imobilizado</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Observacoes
+            <textarea name="notes" rows="4" placeholder="Ex.: barulho ao frear, luz da injecao acesa, carro falhando na partida..."></textarea>
+          </label>
+
+          <div class="form-footer">
+            <button class="button button--primary" type="submit">Salvar agendamento</button>
+            <p id="form-message" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <aside class="info-card">
+          <h3>Como este site ajuda a oficina</h3>
+          <ul>
+            <li>Evita conflitos de horario entre atendimentos.</li>
+            <li>Centraliza dados do cliente e do veiculo.</li>
+            <li>Mostra rapidamente os proximos carros da agenda.</li>
+            <li>Funciona bem como base para evoluir para WhatsApp ou painel administrativo.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="agenda">
+      <div class="section__heading section__heading--inline">
+        <div>
+          <p class="section__eyebrow">Agenda do dia</p>
+          <h2>Proximos carros agendados.</h2>
+        </div>
+        <button class="button button--ghost" id="clear-schedule" type="button">Limpar agenda</button>
+      </div>
+
+      <div class="schedule-summary" id="schedule-summary">
+        <article>
+          <strong id="summary-total">0</strong>
+          <span>Agendamentos</span>
+        </article>
+        <article>
+          <strong id="summary-urgent">0</strong>
+          <span>Urgentes</span>
+        </article>
+        <article>
+          <strong id="summary-next">-</strong>
+          <span>Proximo horario</span>
+        </article>
+      </div>
+
+      <div class="schedule-list" id="schedule-list">
+        <div class="empty-state">
+          <h3>Nenhum carro agendado ainda.</h3>
+          <p>Preencha o formulario acima para comecar sua agenda da oficina.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Site de agendamento da Chioli Mecanica.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
